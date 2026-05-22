@@ -1,0 +1,200 @@
+:root {
+  --bg-1: #0f172a;
+  --bg-2: #1e293b;
+  --accent: #f59e0b;
+  --accent-2: #22d3ee;
+  --text: #e2e8f0;
+  --panel: rgba(15, 23, 42, 0.72);
+  --border: rgba(148, 163, 184, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  background: radial-gradient(circle at 15% 15%, #1d4ed8 0%, transparent 40%),
+              radial-gradient(circle at 80% 0%, #0ea5e9 0%, transparent 35%),
+              linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  overflow-x: hidden;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.container {
+  width: min(980px, 92vw);
+  margin: 20px auto 40px;
+  display: grid;
+  gap: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: 0.02em;
+}
+
+header p {
+  margin: 6px 0 0;
+  opacity: 0.9;
+}
+
+.panel,
+.moves-panel,
+.board-wrap {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  padding: 14px 16px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+input,
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1rem;
+}
+
+input {
+  width: 120px;
+}
+
+button {
+  background: linear-gradient(90deg, var(--accent), #f97316);
+  color: #111827;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#status {
+  margin: 10px 0 0;
+  color: var(--accent-2);
+}
+
+.board {
+  height: 320px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 14px;
+  padding: 20px 8px 0;
+  position: relative;
+}
+
+.board::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 10px;
+  background: #334155;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.peg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  align-self: stretch;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.peg::before {
+  content: "";
+  width: 12px;
+  height: 240px;
+  background: linear-gradient(180deg, #94a3b8, #64748b);
+  border-radius: 7px;
+  position: absolute;
+  bottom: 20px;
+}
+
+.peg > span {
+  position: absolute;
+  bottom: -2px;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.peg:hover::before {
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+}
+
+.peg.selected::before {
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+  background: linear-gradient(180deg, #cbd5e1, #94a3b8);
+}
+
+.disk {
+  position: absolute;
+  height: 22px;
+  border-radius: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  transition: left 0.35s ease, bottom 0.35s ease;
+  pointer-events: none;
+}
+
+.moves-panel h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+#moveLog {
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  line-height: 1.5;
+  padding-left: 20px;
+}
+
+@media (max-width: 700px) {
+  .controls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .board {
+    height: 280px;
+  }
+
+  .peg::before {
+    height: 200px;
+  }
+}

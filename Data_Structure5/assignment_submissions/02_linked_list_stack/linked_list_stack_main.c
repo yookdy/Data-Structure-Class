@@ -1,0 +1,84 @@
+#include <stdio.h>
+
+#include "linked_stack.h"
+
+void clearInputBuffer(void) {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+    }
+}
+
+void printMenu(void) {
+    printf("\n===== 연결리스트 스택 메뉴 =====\n");
+    printf("1. Push\n");
+    printf("2. Pop\n");
+    printf("3. Peek\n");
+    printf("4. 스택 출력\n");
+    printf("0. 종료\n");
+    printf("메뉴 선택: ");
+}
+
+int main(void) {
+    LinkedStack stack;
+    int menu;
+    int value;
+
+    initStack(&stack);
+
+    while (1) {
+        printMenu();
+
+        if (scanf("%d", &menu) != 1) {
+            printf("숫자를 입력해주세요.\n");
+            clearInputBuffer();
+            continue;
+        }
+
+        switch (menu) {
+            case 1:
+                printf("Push할 값: ");
+                if (scanf("%d", &value) != 1) {
+                    printf("숫자를 입력해주세요.\n");
+                    clearInputBuffer();
+                    break;
+                }
+                if (push(&stack, value)) {
+                    printf("%d Push 완료\n", value);
+                } else {
+                    printf("메모리 할당 실패\n");
+                }
+                printStack(&stack);
+                break;
+
+            case 2:
+                if (pop(&stack, &value)) {
+                    printf("Pop 결과: %d\n", value);
+                } else {
+                    printf("스택이 비어 있습니다.\n");
+                }
+                printStack(&stack);
+                break;
+
+            case 3:
+                if (peek(&stack, &value)) {
+                    printf("현재 Top: %d\n", value);
+                } else {
+                    printf("스택이 비어 있습니다.\n");
+                }
+                break;
+
+            case 4:
+                printStack(&stack);
+                break;
+
+            case 0:
+                clearStack(&stack);
+                printf("프로그램을 종료합니다.\n");
+                return 0;
+
+            default:
+                printf("잘못된 메뉴입니다. 0~4 사이 숫자를 입력하세요.\n");
+                break;
+        }
+    }
+}

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: data-structure5-hanoi
+    runtime: python
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt
+      mkdir -p build
+      gcc -shared -fPIC c_lib/hanoi.c -o build/libhanoi.so
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>하노이의 탑 C + Flask 데모</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="backdrop"></div>
+  <main class="container">
+    <header>
+      <h1>Hanoi Tower Live Demo</h1>
+      <p>C 공유 라이브러리 + Flask + JavaScript 사용자 플레이 게임</p>
+    </header>
+
+    <section class="panel">
+      <label for="diskCount">원판 개수 (1~10)</label>
+      <div class="controls">
+        <input id="diskCount" type="number" min="1" max="10" value="4" />
+        <button id="startBtn">새 게임 시작</button>
+      </div>
+      <p id="status">새 게임 시작 후, 출발 기둥과 도착 기둥을 순서대로 클릭하세요.</p>
+    </section>
+
+    <section class="board-wrap">
+      <div class="board" id="board">
+        <div class="peg" data-peg="1"><span>1</span></div>
+        <div class="peg" data-peg="2"><span>2</span></div>
+        <div class="peg" data-peg="3"><span>3</span></div>
+      </div>
+    </section>
+
+    <section class="moves-panel">
+      <h2>이동 로그</h2>
+      <ol id="moveLog"></ol>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
